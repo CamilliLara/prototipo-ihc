@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PsicoCare</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #dfefff, #f6fbff);
+}
+
+/* Container estilo celular */
+.app {
+    max-width: 390px;
+    height: 750px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+/* Telas */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    transition: 0.4s;
+}
+
+.hidden {
+    transform: translateX(100%);
+}
+
+/* Títulos */
+h1 {
+    font-size: 22px;
+    color: #2c3e50;
+}
+
+p {
+    color: #555;
+}
+
+/* Botões */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    margin-top: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Botão principal */
+.primary {
+    background: #4aa3ff;
+    color: white;
+}
+
+.primary:hover {
+    background: #2d8ae6;
+}
+
+/* Botão secundário */
+.secondary {
+    background: #ecf0f1;
+}
+
+/* Card */
+.card {
+    background: #f9fbfd;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+/* Feedback */
+.success {
+    color: #27ae60;
+    margin-top: 10px;
+}
+
+.error {
+    color: #e74c3c;
+    margin-top: 10px;
+}
+
+/* Animação suave */
+.fade {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HOME -->
+<div id="home" class="screen fade">
+    <h1>💙 Bem-vindo ao PsicoCare</h1>
+    <p>Cuide da sua saúde emocional com facilidade.</p>
+
+    <button class="primary" onclick="trocar('agendar')">Agendar Consulta</button>
+    <button class="secondary" onclick="trocar('consultas')">Minhas Consultas</button>
+</div>
+
+<!-- AGENDAR -->
+<div id="agendar" class="screen hidden">
+    <h1>📅 Escolha um horário</h1>
+
+    <div class="card">
+        Sexta - 14:00
+        <button class="primary" onclick="confirmar()">Selecionar</button>
+    </div>
+
+    <div class="card">
+        Sábado - 10:00
+        <button class="primary" onclick="confirmar()">Selecionar</button>
+    </div>
+
+    <p id="msg"></p>
+
+    <button class="secondary" onclick="trocar('home')">⬅ Voltar</button>
+</div>
+
+<!-- CONSULTAS -->
+<div id="consultas" class="screen hidden">
+    <h1>📋 Minhas Consultas</h1>
+
+    <div class="card">
+        ✔ Sexta - 14:00
+        <button class="secondary" onclick="cancelar()">Cancelar</button>
+    </div>
+
+    <p id="msg2"></p>
+
+    <button class="secondary" onclick="trocar('home')">⬅ Voltar</button>
+</div>
+
+</div>
+
+<script>
+function trocar(tela) {
+    document.querySelectorAll(".screen").forEach(el => {
+        el.classList.add("hidden");
+    });
+
+    document.getElementById(tela).classList.remove("hidden");
+    document.getElementById(tela).classList.add("fade");
+}
+
+function confirmar() {
+    document.getElementById("msg").innerHTML =
+        "<span class='success'>✔ Consulta confirmada!</span>";
+}
+
+function cancelar() {
+    document.getElementById("msg2").innerHTML =
+        "<span class='error'>❌ Consulta cancelada</span>";
+}
+</script>
+
+</body>
+</html>
